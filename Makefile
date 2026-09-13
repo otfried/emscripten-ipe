@@ -2,7 +2,7 @@
 # Makefile for building the dependencies of Ipe in emscripten/wasm
 #
 
-IPEDEPS = $(shell pwd)/emscripten
+IPEDEPS ?= $(shell pwd)/emscripten
 
 subdirs = \
 	libpng \
@@ -34,3 +34,12 @@ $(subdirs):
 clean:
 	rm -fr $(IPEDEPS)
 	$(MAKE)	GOAL=clean
+
+clean-staging:
+	rm -fr libpng/libpng
+	rm -fr freetype/freetype
+	rm -fr pixman/pixman
+	rm -fr cairo/cairo
+	rm -fr lua/lua
+	rm -fr spiro/libspiro
+	rm -fr gsl/gsl
